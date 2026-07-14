@@ -197,7 +197,7 @@ const App: React.FC<Props> = observer(props => {
 			return;
 		}
 		try {
-			const pipelinesBaseUrl = `${window.location.origin}/pipelines`;
+			const pipelinesBaseUrl = `${window.location.origin}${process.env.PUBLIC_URL}/pipelines`;
 			const fileUrl = `${pipelinesBaseUrl}`;
 			vtkImgData.current = undefined;
 
