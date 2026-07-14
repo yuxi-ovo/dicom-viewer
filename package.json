@@ -2,6 +2,7 @@
 	"name": "bone-database-new",
 	"version": "0.1.0",
 	"private": true,
+	"homepage": "https://yuxi-ovo.github.io/dicom-viewer",
 	"dependencies": {
 		"@ant-design/cssinjs": "^1.23.0",
 		"@ant-design/v5-patch-for-react-19": "^1.0.3",

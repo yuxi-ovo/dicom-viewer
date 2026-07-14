@@ -7,6 +7,7 @@
 [![Cornerstone3D](https://img.shields.io/badge/Cornerstone3D-4.3.4-20C997)](https://www.cornerstonejs.org/)
 [![VTK.js](https://img.shields.io/badge/VTK.js-34.11-F37626)](https://kitware.github.io/vtk-js/)
 [![Local Processing](https://img.shields.io/badge/DICOM-Local%20Processing-2DD4BF)](#隐私与数据安全)
+[![GitHub Pages](https://img.shields.io/badge/在线体验-GitHub%20Pages-2EA44F?logo=github)](https://yuxi-ovo.github.io/dicom-viewer/)
 
 </div>
 
@@ -229,6 +230,14 @@ dicom-viewer/
 | `yarn tsc --noEmit` | 执行 TypeScript 类型检查，不生成文件 |
 
 ## 生产构建与部署
+
+### GitHub Pages
+
+仓库已经通过 GitHub Actions 自动部署到：
+
+**<https://yuxi-ovo.github.io/dicom-viewer/>**
+
+每次向 `main` 分支推送代码时，`.github/workflows/deploy-pages.yml` 会自动完成依赖安装、类型检查、测试、生产构建和 Pages 发布，也可以在 GitHub Actions 页面手动触发部署。
 
 ### 构建静态资源
 
