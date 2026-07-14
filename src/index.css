@@ -1,0 +1,188 @@
+:root{
+    --page-keep-large-padding: 16px;
+    --widget-width: 330px;
+
+    --page-large-padding: 16px;
+    --page-medium-padding: 10px;
+    --page-small-padding: 6px;
+
+    /* 大logo宽度 */
+    --page-menu-full-logo-width: 102px;
+    /* 小logo宽度 */
+    --page-menu-simple-logo-width: 25px;
+    /* 桌面版导航栏高度 */
+    --page-menu-height: 96px;
+    /* 手机版导航栏左右icon宽度 */
+    --page-mobile-menu-icon-width: 75px;
+}
+html[data-device="Mobile"]{
+    --page-keep-large-padding: 16px;
+    --widget-width: 330px;
+
+    --page-large-padding: 10px;
+    --page-medium-padding: 6px;
+    --page-small-padding: 4px;
+    
+    /* 大logo宽度 */
+    --page-menu-full-logo-width: 102px;
+    /* 小logo宽度 */
+    --page-menu-simple-logo-width: 25px;
+    /* 手机版导航栏高度 */
+    --page-menu-height: 50px;
+    /* 手机版导航栏左右icon宽度 */
+    --page-mobile-menu-icon-width: 75px;
+}
+/* 
+    --main-bg-color: #0e1833
+    --primary-bg-color: #122145;
+*/
+:root{
+    --main-bg-color: #000000;
+    --primary-color: #28E7BA;
+    --primary-bg-color: #000000;
+    --primary-text-color: #ffffff;
+
+    --dicom-border-color: #555555;
+    --dicom-border-active-color: #0b5e3b;
+    --icon-bg-color: #555555;
+
+    --scrollbar-color: #cccccc;
+    
+    --slider-bg-color: #0b5e3b;
+    --slider-bg-after-color: #0e462e;
+
+    --box-shadow-color-start: rgba(255,255,255,0);
+    --box-shadow-color-end: rgba(255,255,255,0.3);
+}
+html[data-theme="Dark-Theme"]{
+    --main-bg-color: #000000;
+    --primary-color: #28E7BA;
+    --primary-bg-color: #000000;
+    --primary-text-color: #ffffff;
+
+    --dicom-border-color: #555555;
+    --dicom-border-active-color: #0b5e3b;
+    --icon-bg-color: #555555;
+    
+    --scrollbar-color: #cccccc;
+    
+    --slider-bg-color: #0b5e3b;
+    --slider-bg-after-color: #0e462e;
+
+    --box-shadow-color-start: rgba(255,255,255,0);
+    --box-shadow-color-end: rgba(255,255,255,0.3);
+}
+html[data-theme="Light-Theme"]{
+    --main-bg-color: #f5f5f5;
+    --primary-color: #1677ff;
+    --primary-bg-color: #ffffff;
+    --primary-text-color: #000000;
+
+    --dicom-border-color: #e1e1e1;
+    --dicom-border-active-color: #91caff;
+    --icon-bg-color: #e1e1e1;
+    
+    --scrollbar-color: #cccccc;
+    
+    --slider-bg-color: #91caff;
+    --slider-bg-after-color: #91caff;
+
+    --box-shadow-color-start: rgba(0,0,0,0);
+    --box-shadow-color-end: rgba(0,0,0,0.1);
+}
+
+::-webkit-scrollbar{
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-color);
+    border-radius: 8px;
+    padding-top: 100px;
+}
+::-webkit-scrollbar-track {
+    /* background-color: #fff; */
+    border-radius: 8px;
+}
+
+
+/* html[data-device="Mobile"]{
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    -webkit-user-select: none;
+    user-select: none;
+    outline: none;
+}
+html[data-device="Tablet"]{
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    -webkit-user-select: none;
+    user-select: none;
+    outline: none;
+} */
+
+ /* 移动设备上点击去掉蓝色边框 */
+html[data-device="Mobile"] *:focus {
+    outline: none;
+}
+html[data-device="Tablet"] *:focus {
+    outline: none;
+}
+
+.dicom_viewer-select-scroll-class-name{
+    ::-webkit-scrollbar{
+        width: 4px;
+    }
+}
+html{
+    background-color: var(--main-bg-color);
+}
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--main-bg-color);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+p,span{
+    margin: 0;
+    padding: 0;
+}
+
+@keyframes boxShadow{
+    form {
+        box-shadow: 0px 0px 0px 0px var(--box-shadow-color-start), 0px 0px 0px 0px var(--box-shadow-color-start), 0px 0px 0px 0px var(--box-shadow-color-start);
+    }
+    /* to {
+        box-shadow: 0 1px 2px -2px var(--box-shadow-color-end), 0 3px 6px 0 var(--box-shadow-color-end), 0 5px 12px 4px var(--box-shadow-color-end);
+    } */
+     to {
+        box-shadow: 0 0px 0px 0px var(--box-shadow-color-end), 0 0px 0px 0 var(--box-shadow-color-end), 0 0px 12px 6px var(--box-shadow-color-end);
+    }
+}
+
+
+@media (max-width: 863px) {
+    :root{
+        --page-menu-height: 75px;
+    }
+    html[data-device="Mobile"]{
+        --page-menu-height: 75px;
+    }
+}
+@media (max-width: 576px) {
+    :root{
+        --page-menu-height: 50px;
+    }
+    html[data-device="Mobile"]{
+        --page-menu-height: 50px;
+    }
+}

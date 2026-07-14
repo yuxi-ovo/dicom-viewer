@@ -1,0 +1,56 @@
+.widget-3d-box{
+    width: 100%;
+    .slider-box{
+        margin-top: 15px;
+        padding-right: var(--page-small-padding);
+        box-sizing: border-box;
+        .text{
+            margin-top: 6px;
+            margin-right: 10px;
+        }
+    }
+    .radio-box{
+        margin-top: 15px;
+        margin-bottom: 15px;
+        box-sizing: border-box;
+        .text{
+            margin-right: 10px;
+        }
+        .radio-container{
+            :global{
+                .ant-radio-wrapper span.ant-radio+*{
+                    padding-inline-start: 8px;
+                    padding-inline-end: 0px;
+                }
+            }
+        }
+    }
+    .input-box{
+        margin: 15px 0 8px 0;
+        .input-text{
+            margin-right: 10px;
+        }
+    }
+    .slider-box2{
+        margin-top: 10px;
+        padding-right: var(--page-small-padding);
+        box-sizing: border-box;
+        .text{
+            margin-top: 6px;
+            margin-right: 10px;
+        }
+    }
+    .divider{
+        border-width: 2px;
+        border-color: var(--dicom-border-color);
+    }
+    .stl-box1, .stl-box2{
+        margin-top: 10px;
+        padding-right: var(--page-small-padding);
+        box-sizing: border-box;
+        .text{
+            margin-top: 6px;
+            margin-right: 10px;
+        }
+    }
+}

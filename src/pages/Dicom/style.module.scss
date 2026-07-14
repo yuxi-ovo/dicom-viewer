@@ -1,0 +1,376 @@
+.dicom-box{
+    position: relative;
+    // height: calc(100vh - 64px);
+    // :global(html[data-device="Mobile"]) & {
+    //     height: calc(100vh - 50px);
+    // }
+    // :global(html[data-device_size="Mobile-Size"]) & {
+    //     height: calc(100vh - 50px);
+    // }
+    height: 100vh;
+    color: var(--primary-text-color);
+    .dicom-layout{
+        width: 100%;
+        height: 100%;
+        .header-box{
+            padding: 0;
+            background: #292c38;
+            border-top: 1px solid var(--dicom-border-color);
+            height: 80px;
+            :global(html[data-device="Mobile"]) & {
+                height: 50px;
+            }
+        }
+        .dicom-inner-layout{
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            .content-box{
+                position: relative;
+                background: var(--main-bg-color);
+                // padding: 0 var(--page-large-padding);
+                overflow: hidden;
+
+                .view-box{
+                    position: absolute;
+                    top: var(--page-large-padding);
+                    left: var(--page-medium-padding);
+                    z-index: 99;
+                    .local-preview-btn{
+                        margin-left: var(--page-medium-padding);
+                        border: 1px solid #ffffff;
+                        color: #ffffff;
+                        transition: all 0.3s ease;
+                        background-color: transparent;
+                        &:hover{
+                            border: 1px solid var(--primary-color);
+                            background-color: var(--primary-color) !important;
+                            color: #000000 !important;
+                        }
+                    }
+                }
+
+                .view-container{
+                    position: absolute;
+                    top: var(--page-large-padding);
+                    left: var(--page-medium-padding);
+                    z-index: 99;
+                }
+
+                .dicom-container{
+                    position: absolute;
+                    top: 0%;
+                    left: 0%;
+                    width: 100%;
+                    height: 100%;
+                    box-sizing: border-box;
+                    overflow: hidden;
+                    .dicom-flex-container{
+                        width: 100%;
+                        height: 100%;
+                        // gap: var(--page-large-padding);
+                    }
+                    .image-box{
+                        position: relative;
+                        flex: 1;
+                        width: 100%;
+                        height: 100%;
+                        // max-height: 400px;
+                        border: 1px solid var(--dicom-border-color);
+                        overflow: hidden;
+                        &.active{
+                            // border: 1px solid var(--dicom-border-active-color);
+                            border: 1px solid var(--primary-color);
+                        }
+                        .image-container{
+                            box-sizing: border-box;
+                            // width:20vw;
+                            // max-width: 270px;
+                            // min-width:100px;
+                            cursor: pointer;
+                            height: 100%;
+                            margin:0 auto;
+                            canvas{
+                                background-color: var(--main-bg-color);
+                            }
+                        }
+                         .image-container-3d{
+                            box-sizing: border-box;
+                            cursor: pointer;
+                            width: 40vw;
+                            max-width: 500px;
+                            min-width: 300px;
+                            height:100%;
+                            margin:0 auto;
+                            canvas{
+                                background-color: var(--main-bg-color);
+                            }
+                         }
+                        .slider-box{
+                            position: absolute;
+                            width: 16px;
+                            height: 100%;
+                            top: 0px;
+                            right: 0px;
+                            background-color: var(--slider-bg-color);
+                            .slider-container{
+                                margin: 30px 0px;
+                                padding-inline: 0;
+                                height: calc(100% - 70px);
+                                :global{
+                                    .ant-slider-rail{
+                                        width: 16px;
+                                        border-radius: 0;
+                                        background-color: var(--slider-bg-color);
+                                    }
+                                    .ant-slider-track{
+                                        width: 16px;
+                                        border-radius: 0;
+                                        background-color: var(--slider-bg-color);
+                                    }
+                                    .ant-slider-step{
+                                        width: 16px;
+                                        inset-inline-start: 0;
+                                        background-color: var(--slider-bg-color);
+                                    }
+                                    .ant-slider-handle{
+                                        inset-inline-start: 1px;
+                                        width: 14px;
+                                        height: 70px;
+                                        overflow: hidden;
+                                        &::before{
+                                            width: 14px;
+                                            height: 70px;
+                                            inset-inline-start: 0;
+                                            inset-block-start: 0;
+                                        }
+                                        &::after{
+                                            width: 14px;
+                                            height: 70px;
+                                            box-shadow: 0 0 0 1px var(--slider-bg-after-color);
+                                            border-radius: 0;
+                                        }
+                                    }
+                                    .ant-slider-handle:hover::after, .ant-slider-handle:active::after, .ant-slider-handle:focus::after{
+                                        outline: 0px;
+                                        inset-inline-start: 0;
+                                        inset-block-start: 0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    .image-box:first-child{
+                        .image-container{ 
+                            width:calc(100% - 10%)
+                        }
+                    }
+                }
+                .dicom-360-container{
+                    position: absolute;
+                    top: 0%;
+                    left: 0%;
+                    width: 100%;
+                    height: 100%;
+                    border: 1px solid var(--dicom-border-color);
+                    box-sizing: border-box;
+                    overflow: hidden;
+                    .dicom-360-box{
+                        width: 50%;
+                        height: 50%;
+                        box-sizing: border-box;
+                        display: inline-block;
+                        vertical-align: middle;
+                        position: relative;
+                        .urler-container1{
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            width: calc(100% - var(--page-medium-padding) / 2);
+                            height: calc(100% - var(--page-medium-padding) / 2);
+                            pointer-events: none;
+                            z-index: 10;
+                        }
+                        .urler-container2{
+                            position: absolute;
+                            top: 0;
+                            left: calc(var(--page-medium-padding) / 2);
+                            width: calc(100% - var(--page-medium-padding) / 2);
+                            height: calc(100% - var(--page-medium-padding) / 2);
+                            pointer-events: none;
+                            z-index: 10;
+                        }
+                        .urler-container3{
+                            position: absolute;
+                            top: calc(var(--page-medium-padding) / 2);
+                            left: 0;
+                            width: calc(100% - var(--page-medium-padding) / 2);
+                            height: calc(100% - var(--page-medium-padding) / 2 - 1px);
+                            pointer-events: none;
+                            z-index: 10;
+                        }
+                        .dicom-360-box-inner{
+                            width: 40vw;
+                            max-width: 150px;
+                            min-width: 80px;
+                            margin:0 auto;
+                        }
+                    }
+                    .dicom-360-box1{
+                        border-right: calc(var(--page-medium-padding) / 2) solid var(--dicom-border-color);
+                        border-bottom: calc(var(--page-medium-padding) / 2) solid var(--dicom-border-color);
+                        .dicom-360-box-inner{
+                            width: 80%;
+                        }
+                    }
+                    .dicom-360-box2{
+                        border-left: calc(var(--page-medium-padding) / 2) solid var(--dicom-border-color);
+                        border-bottom: calc(var(--page-medium-padding) / 2) solid var(--dicom-border-color);
+
+                    }
+                    .dicom-360-box3{
+                        border-top: calc(var(--page-medium-padding) / 2) solid var(--dicom-border-color);
+                        border-right: calc(var(--page-medium-padding) / 2) solid var(--dicom-border-color);
+
+                    }
+                    .dicom-360-box4{
+                        border-left: calc(var(--page-medium-padding) / 2) solid var(--dicom-border-color);
+                        border-top: calc(var(--page-medium-padding) / 2) solid var(--dicom-border-color);
+                    }
+                }
+                .dicom-3d-container{
+                    position: absolute;
+                    top: 0%;
+                    left: 0%;
+                    width: 100%;
+                    height: 100%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    box-sizing: border-box;
+                    overflow: hidden;
+                }
+                .loading-container{
+                    position: absolute;
+                    top: 0%;
+                    left: 0%;
+                    width: 100%;
+                    height: 100%;
+                    background-color: rgba($color: #000000, $alpha: 0.85);
+                    z-index: 100;
+                    .loading-box{
+                        position: absolute;
+                        width: 60%;
+                        left: 50%;
+                        top: 40%;
+                        transform: translate(-50%, -50%);
+                        .text{
+                            font-size: 16px;
+                            text-align: center;
+                            margin-bottom: 15px;
+                        }
+                    }
+                }
+                .float-btn-box{
+                    position: absolute;
+                    top: var(--page-large-padding);
+                    bottom: unset;
+                    right: var(--page-large-padding);
+                    // position: absolute;
+                    // bottom: var(--page-large-padding);
+                    // right: var(--page-large-padding);
+                    // position: absolute;
+                    // top: 50%;
+                    // right: var(--page-large-padding);
+                    // transform: translate(0%, -50%);
+                    justify-content: start;
+                    z-index: 99;
+                    min-width: 30px;
+                    min-height: 30px;
+                    gap: var(--page-large-padding);
+                    :global(html[data-device="Mobile"]) & {
+                        :global{
+                            .ant-float-btn{
+                                width: 30px;
+                                height: 30px;
+                            }
+                        }
+                    }
+                }
+            }
+            .sider-box, .sider-mobile-box{
+                position: relative;
+                background: var(--primary-bg-color);
+                overflow: hidden;
+            }
+            .sider-mobile-box{
+                background-color: #292c38;
+                .widget-icon-box, .measure-icon-box{
+                    padding: 10px 4px;
+                    text-align: center;
+                    border-bottom: 1px solid #000000;
+                    cursor: pointer;
+                    .icon{
+                        width: 80%;
+                    }
+                    .text{
+                        line-height: 100%;
+                    }
+                }
+            }
+        }
+    }
+}
+.tool-bar-drawer{
+    :global{
+        .ant-drawer-body{
+            padding: 0;
+        }
+    }
+}
+.widget-drawer{
+    :global{
+        .ant-drawer-body{
+            padding: 0;
+            overflow: hidden;
+        }
+    }
+}
+
+
+
+@media (max-width: 1000px) {
+    .dicom-box{
+        .dicom-layout{
+            .header-box{
+                height: 61px;
+            }
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .dicom-box{
+        .dicom-layout{
+            .header-box{
+                height: 50px;
+            }
+        }
+    }
+}
+
+@media (max-width: 500px) {
+    .dicom-box{
+        .dicom-layout{
+            .dicom-inner-layout{
+                .content-box{
+                    .loading-container{
+                        .loading-box{
+                            width: 85%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

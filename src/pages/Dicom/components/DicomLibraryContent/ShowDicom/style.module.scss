@@ -1,0 +1,37 @@
+.show-dicom-box{
+    height: 100%;
+    .show-btn{
+        color: #000000;
+        &:hover{
+            color: #000000 !important;
+        }
+        // border: 1px solid #ffffff;
+        // color: #ffffff;
+        // transition: all 0.3s ease;
+        // background-color: transparent;
+        // &:hover{
+        //     background-color: var(--primary-color) !important;
+        //     border: 1px solid var(--primary-color);
+        //     color: #000000 !important;
+        // }
+    }
+}
+.show-dicom-drawer{
+    position: relative;
+    :global{
+        .ant-drawer-header{
+            padding: var(--page-large-padding) var(--page-large-padding);
+        }
+        .ant-drawer-body{
+            padding: 0;
+        }
+    }
+    
+}
+.upload-file-box{
+    :global{
+        .ant-modal-header{
+            margin-bottom: var(--page-large-padding);
+        }
+    }
+}
